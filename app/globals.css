@@ -225,289 +225,91 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
 
-
-/* =========================================
-   NUEVOS ADORNOS FLORALES - NATALIA & EMMANUEL
-   ========================================= */
-
-/* Superior izquierda */
-.home-hero::before {
-  content: "";
-  display: block;
-  position: absolute;
-  top: -15px;
-  left: -20px;
-  right: auto;
-  bottom: auto;
-  width: 390px;
-  height: 390px;
-  background: url("/floral/top-left.png") top left / contain no-repeat;
-  opacity: 0.95;
-  transform: none;
-  filter: none;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Inferior izquierda */
-.home-hero::after {
-  content: "";
-  display: block;
-  position: absolute;
-  left: -20px;
-  bottom: -25px;
-  right: auto;
-  top: auto;
-  width: 280px;
-  height: 280px;
-  background: url("/floral/bottom-left.png") bottom left / contain no-repeat;
-  opacity: 0.75;
-  transform: none;
-  filter: none;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Superior derecha */
-.hero-portrait::before {
-  content: "";
-  display: block;
-  position: absolute;
-  top: -15px;
-  right: -15px;
-  left: auto;
-  bottom: auto;
-  width: 340px;
-  height: 340px;
-  background: url("/floral/top-right.png") top right / contain no-repeat;
-  opacity: 0.95;
-  transform: none;
-  filter: none;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Inferior derecha */
-.hero-portrait::after {
-  content: "";
-  display: block;
-  position: absolute;
-  right: -15px;
-  bottom: -20px;
-  left: auto;
-  top: auto;
-  width: 280px;
-  height: 280px;
-  background: url("/floral/bottom-right.png") bottom right / contain no-repeat;
-  opacity: 0.75;
-  transform: none;
-  filter: none;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Fotografía por encima de los adornos */
-.hero-portrait .photo-edge {
-  position: relative;
-  z-index: 2;
-}
-
-/* Adaptación para celulares */
-@media (max-width: 620px) {
-  .home-hero::before {
-    width: 245px;
-    height: 245px;
-    top: -10px;
-    left: -15px;
-    opacity: 0.85;
-  }
-
-  .home-hero::after {
-    width: 180px;
-    height: 180px;
-    opacity: 0.45;
-  }
-
-  .hero-portrait::before {
-    width: 220px;
-    height: 220px;
-    top: -10px;
-    right: -10px;
-  }
-
-  .hero-portrait::after {
-    width: 180px;
-    height: 180px;
-    opacity: 0.55;
-  }
-}
-
-/* FLORES MÁS GRANDES - PORTADA */
-
-/* Superior izquierda */
-.home-hero::before {
-  width: 510px;
-  height: 510px;
-  top: -25px;
-  left: -35px;
-}
-
-/* Inferior izquierda */
-.home-hero::after {
-  width: 370px;
-  height: 370px;
-  bottom: -35px;
-  left: -30px;
-}
-
-/* Superior derecha */
-.hero-portrait::before {
-  width: 450px;
-  height: 450px;
-  top: -25px;
-  right: -30px;
-}
-
-/* Inferior derecha */
-.hero-portrait::after {
-  width: 370px;
-  height: 370px;
-  bottom: -35px;
-  right: -30px;
-}
-
-/* Tamaños adaptados a celulares */
-@media (max-width: 620px) {
-  .home-hero::before {
-    width: 300px;
-    height: 300px;
-    top: -15px;
-    left: -20px;
-  }
-
-  .home-hero::after {
-    width: 230px;
-    height: 230px;
-    bottom: -25px;
-    left: -20px;
-  }
-
-  .hero-portrait::before {
-    width: 280px;
-    height: 280px;
-    top: -15px;
-    right: -20px;
-  }
-
-  .hero-portrait::after {
-    width: 230px;
-    height: 230px;
-    bottom: -25px;
-    right: -20px;
-  }
-}
-
-/* =========================================
-   PORTADA - AJUSTES SOLICITADOS POR NATALIA
-   ========================================= */
-
-/* Fondo beige con textura de papel */
-.home-hero {
-  background-color: #F7F3ED;
-  background-image: url("/texturas/papel-marfil.png");
-  background-repeat: repeat;
-  background-size: 512px 512px;
-}
-
-/* Fondo azul cielo detrás de las fotografías */
-.hero-portrait {
-  background: linear-gradient(
-    145deg,
-    #D8EFF8 0%,
-    #B9DDEB 48%,
-    #D5ECF5 100%
-  );
-}
-
-/* =====================================
-   TEXTURA AZUL CIELO - ZONA DE FOTOGRAFÍAS
-   ===================================== */
-
-.hero-portrait {
-  background-color: #D2E7F5;
-  background-image: url("/texturas/papel-azul-cielo.webp");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
-/* =====================================
-   PORTADA - LEGIBILIDAD DE TEXTOS
-   ===================================== */
-
-/* Tenemos algo hermoso que celebrar */
-.home-hero .hero-copy > .eyebrow {
-  font-size: 14px;
-  letter-spacing: 0.15em;
-  color: #415B70;
-  font-weight: 600;
-}
-
-/* Fecha de la boda */
-.home-hero .hero-date {
-  font-size: 17px;
-  letter-spacing: 0.18em;
-  color: #324B60;
-}
-
-/* Hecho con amor, para ti */
-.home-hero .hero-bottom-caption {
-  font-size: 12px;
-  letter-spacing: 0.17em;
-  color: #4E687A;
-  font-weight: 600;
-}
-
-/* Un amor para siempre */
-.home-hero .hero-photo-caption {
-  font-size: 13px;
-  letter-spacing: 0.16em;
-  color: #415B70;
-  font-weight: 600;
-}
-
-/* Botón de abrir invitación */
-.home-hero .button {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-}
-
-/* Menú superior */
-.header .site-links a {
-  font-size: 12px;
-  letter-spacing: 0.07em;
-}
-
-/* Adaptación para celulares */
-@media (max-width: 620px) {
-  .home-hero .hero-copy > .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-  }
-
-  .home-hero .hero-date {
-    font-size: 15px;
-  }
-
-  .home-hero .hero-bottom-caption {
-    font-size: 11px;
-  }
-
-  .home-hero .hero-photo-caption {
-    font-size: 11px;
-  }
-
-  .home-hero .button {
-    font-size: 11px;
-  }
+/* ================= NATALIA & EMMANUEL · GALERÍA + CRONOGRAMA ================= */
+.updated-event-overview {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;}
+.date-medallions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:center;justify-items:stretch;}
+.date-medallion{position:relative;aspect-ratio:1;min-width:0;border-radius:50%;background:#E7F0F2;border:1px solid #C4D6DD;box-shadow:inset 0 0 0 5px #F7F9F6,0 8px 22px #35566b12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#415B70;}
+.date-medallion::before{content:'';position:absolute;inset:9px;border:1px solid #BDD1DA;border-radius:50%;pointer-events:none;}
+.date-medallion:nth-child(2){background:#F6F4EF;transform:translateY(-12px);}
+.date-medallion span,.date-medallion small{font:600 clamp(8px,0.9vw,11px)/1.2 var(--sans);letter-spacing:.12em;}
+.date-medallion strong{font:400 clamp(42px,5.7vw,77px)/.87 var(--serif);}
+.medallion-caption{grid-column:1/-1;font:600 11px/1.7 var(--sans);letter-spacing:.2em;text-align:center;color:#829EAD;margin:18px 0 0;}
+.event-address{font-size:17px;color:#708593;}
+.event-map-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+.event-map-actions .button{min-height:50px;padding:13px 18px;font-size:10px;}
+.timeline-band{position:relative;overflow:hidden;background:#F9F7F2 url('/texturas/papel-marfil.png') center / 512px repeat;padding:85px 0 105px;border-top:1px solid #D7DFE2;border-bottom:1px solid #D7DFE2;}
+.timeline-band::before{content:'';position:absolute;top:0;left:-75px;width:270px;height:270px;background:url('/floral/top-left.webp') left top/contain no-repeat;opacity:.53;pointer-events:none;}
+.timeline-band>.page-container{position:relative;z-index:1;}
+.timeline-band .section-title{margin-bottom:12px;}
+.timeline-band .section-title em{font-weight:400;color:#829FAD;}
+.timeline-intro{text-align:center;font:20px var(--serif);color:#718898;margin:0 auto 45px;}
+.event-timeline{position:relative;list-style:none;padding:0;margin:0 auto;max-width:790px;}
+.event-timeline::before{content:'';position:absolute;top:25px;bottom:25px;left:56px;width:1px;background:#ADC4CF;}
+.timeline-item{position:relative;display:grid;grid-template-columns:112px 1fr 42px;gap:18px;align-items:center;margin-bottom:12px;padding:20px 25px 20px 0;background:#FFFFFFBC;border:1px solid #D7E3E4;box-shadow:0 9px 25px #526D7B0B;}
+.timeline-item:last-child{margin-bottom:0;}
+.timeline-symbol{width:56px;height:56px;place-self:center;display:grid;place-items:center;background:#DCEAF0;border:1px solid #BCD1DC;border-radius:50%;color:#55798D;z-index:1;}
+.timeline-info{min-width:0;}
+.timeline-time{display:block;font:700 12px/1.5 var(--sans);letter-spacing:.08em;color:#65849B;white-space:nowrap;margin-bottom:6px;}
+.timeline-info h3{font:500 clamp(26px,3vw,34px)/1.13 var(--serif);color:#344F65;margin:0 0 4px;}
+.timeline-info p{font:19px/1.35 var(--serif);color:#708997;margin:0;}
+.timeline-number{font:italic 23px/1 var(--serif);color:#ADC2CD;}
+.botanical-divider{height:72px;width:min(460px,100%);background:url('/floral/line-botanical.svg') center/contain no-repeat;opacity:.75;margin:0 auto 16px;}
+.love-gallery-section{background:#F8F6F0 url('/texturas/papel-marfil.png') center /512px repeat;padding:75px 0 65px;}
+.love-gallery-intro{text-align:center;max-width:730px;margin-bottom:48px;}
+.love-gallery-intro h2{font:400 clamp(40px,5.5vw,70px)/1.04 var(--serif);color:#324B60;margin:17px auto;}
+.love-gallery-intro h2 em{font-weight:400;color:#7C9CAB;}
+.love-gallery-intro>p:not(.eyebrow){font:21px/1.5 var(--serif);color:#708695;margin:0 auto;}
+.love-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;padding:6px 0 25px;}
+.love-polaroid{display:flex;flex-direction:column;align-items:stretch;min-width:0;border:1px solid #E1E1DA;background:#FEFCF8;padding:13px 13px 10px;color:#607D8C;box-shadow:0 17px 29px #35566b1c;transform:rotate(-1.4deg);transition:transform .25s ease,box-shadow .25s ease;text-align:center;cursor:zoom-in;}
+.love-polaroid-1{transform:rotate(1.3deg) translateY(8px);}
+.love-polaroid-2{transform:rotate(-.6deg) translateY(4px);}
+.love-polaroid-3{transform:rotate(1.8deg);}
+.love-polaroid-4{transform:rotate(-2deg) translateY(9px);}
+.love-polaroid:hover{transform:rotate(0) translateY(-5px);box-shadow:0 22px 36px #35566b2b;}
+.love-photo-frame{position:relative;display:block;width:100%;aspect-ratio:4/4.65;overflow:hidden;background:#D9E8ED;}
+.love-photo-frame img{object-fit:cover;object-position:center 36%;transition:transform .6s ease;}
+.love-polaroid:hover .love-photo-frame img{transform:scale(1.035);}
+.love-photo-caption{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;font:italic 19px/1.2 var(--serif);color:#7591A1;}
+.love-empty{text-align:center;padding:95px 24px;background:#FFFFFFB8;border:1px dashed #AAC2CC;color:#7C9CAA;display:flex;flex-direction:column;align-items:center;}
+.love-empty h2{font:42px var(--serif);color:#4B6B7E;margin:19px 0 6px;}
+.love-empty p{font:21px var(--serif);}
+.love-empty small{font:12px/1.7 var(--sans);}
+.love-lightbox{position:fixed;inset:0;z-index:200;background:rgba(17,30,42,.94);display:flex;align-items:center;justify-content:center;gap:14px;padding:55px 17px;}
+.love-lightbox button{border:1px solid #FFFFFF66;color:white;background:#FFFFFF20;border-radius:100%;width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;}
+.love-lightbox button:hover{background:#FFFFFF35;}
+.lightbox-close{position:absolute;right:20px;top:20px;z-index:1;}
+.lightbox-photo{position:relative;width:min(75vw,900px);height:75vh;}
+.lightbox-photo img.lightbox-image{object-fit:contain;}
+.lightbox-photo p{position:absolute;bottom:-35px;left:0;right:0;text-align:center;color:white;font:12px var(--sans);margin:0;}
+.story-gallery-cta{text-align:center;padding-block:40px 86px;}
+.story-gallery-cta h2{font:400 clamp(40px,5vw,61px)/1.1 var(--serif);color:#415B70;margin:13px auto;}
+.story-gallery-cta h2 em{font-weight:400;color:#8DA8B8;}
+.story-gallery-cta p:not(.eyebrow){font:21px var(--serif);color:#7890A0;margin:0 auto 25px;}
+.guest-gallery-teaser{text-align:center;padding:50px 0;}
+.guest-gallery-teaser p{font:24px var(--serif);color:#647E8C;}
+@media(max-width:950px){.updated-event-overview{grid-template-columns:1fr;gap:40px;}.date-medallions{width:min(590px,100%);margin:auto;}.love-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}}
+@media(max-width:620px){
+ .updated-event-overview{gap:25px;}
+ .date-medallions{gap:5px;}
+ .date-medallion strong{font-size:clamp(40px,12vw,56px);}
+ .date-medallion span,.date-medallion small{font-size:8px;letter-spacing:.08em;}
+ .event-map-actions{flex-direction:column;}
+ .event-map-actions .button{width:100%;}
+ .timeline-band{padding:60px 0 68px;}
+ .timeline-intro{font-size:17px;margin-bottom:30px;}
+ .event-timeline::before{left:29px;}
+ .timeline-item{grid-template-columns:57px 1fr;gap:8px;padding:16px 10px 16px 0;}
+ .timeline-symbol{width:47px;height:47px;}
+ .timeline-time{font-size:11px;}
+ .timeline-info h3{font-size:28px;}
+ .timeline-info p{font-size:17px;}
+ .timeline-number{display:none;}
+ .love-gallery-section{padding:55px 0;}
+ .love-grid{grid-template-columns:1fr;gap:24px;max-width:390px;margin:auto;}
+ .love-polaroid,.love-polaroid-1,.love-polaroid-2,.love-polaroid-3,.love-polaroid-4{transform:rotate(0);}
+ .love-lightbox{gap:3px;padding:65px 5px;}
+ .love-lightbox button{width:34px;height:34px;}
+ .lightbox-photo{width:calc(100vw - 95px);height:72vh;}
+ .love-empty{padding:66px 15px;}
+ .love-empty h2{font-size:36px;}
 }

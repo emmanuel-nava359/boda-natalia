@@ -33,7 +33,7 @@ export default function PhotoCarousel({
         </div>
         <Camera size={18} strokeWidth={1.4} aria-hidden="true" />
         <span className="placeholder-title">Nuestros momentos</span>
-        <small>Aquí aparecerán las fotos 1, 2 y 3 de la carpeta Nat_Emma(1)</small>
+        <small>Pronto compartiremos nuestras fotografías favoritas</small>
       </div>
     );
   }

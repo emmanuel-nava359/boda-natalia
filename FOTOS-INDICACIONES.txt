@@ -1,0 +1,7 @@
+CARPETA PARA LAS FOTOS: public/Nat_Emma(1)/
+
+Carrusel automático: 1.jpg, 2.jpg, 3.jpg, 4.jpg, ... (numeración consecutiva recomendada).
+Galería del amor: select_1.jpg, select_2.jpg, ... select_13.jpg.
+Formatos admitidos: jpg, jpeg, png y webp. No mezcles extensiones para el mismo número.
+
+La carpeta va VACÍA en esta entrega para que puedas añadir tus imágenes originales.

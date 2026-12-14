@@ -1,0 +1,191 @@
+/* V3: cubierta independiente. Se carga DESPUÉS de globals.css para preservar
+   todas las personalizaciones florales y texturas ya existentes. */
+
+.cover-home {
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+.cover-home .home-hero {
+  min-height: 100svh;
+  grid-template-columns: 1fr 1fr;
+}
+
+.cover-home .hero-copy {
+  padding-bottom: 122px;
+}
+
+.cover-home .hero-portrait {
+  padding-bottom: 112px;
+}
+
+/* El botón es un sello que une visualmente las dos hojas de papel. */
+.cover-open {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 68px;
+  padding: 9px 25px 9px 11px;
+  border: 1px solid rgba(105, 136, 152, .48);
+  background: rgba(250, 248, 242, .96);
+  box-shadow: 0 12px 35px rgba(50, 75, 96, .20), inset 0 0 0 3px rgba(255,255,255,.65);
+  color: #324B60;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cover-open:hover {
+  background: #fffdf9;
+  transform: translateX(-50%) translateY(-3px);
+  box-shadow: 0 15px 40px rgba(50,75,96,.24), inset 0 0 0 3px rgba(255,255,255,.75);
+}
+.cover-open-seal {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #D5E6EC;
+  border: 1px solid #AFC4CF;
+  color: #415B70;
+  display: grid;
+  place-items: center;
+}
+.cover-open-label {
+  font: 600 12px/1.25 var(--sans, Arial, sans-serif);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.cover-open-arrow {
+  font: 23px/1 var(--serif, Georgia, serif);
+  color: #7D9BAB;
+}
+
+/* La página de bienvenida reutiliza las secciones originales sin perder contenido. */
+.invitation-interior { animation: invitation-appear .55s ease-out both; }
+.invitation-interior .countdown-panel h1 {
+  font: italic clamp(32px, 4vw, 55px)/1.2 var(--serif, Georgia, serif);
+  font-weight: 400;
+  margin: 9px auto 27px;
+}
+@keyframes invitation-appear {
+  from { opacity: .35; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pantallas intermedias: cubierta apilada y acceso siempre visible. */
+@media (max-width: 820px) {
+  .cover-home .home-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  .cover-home .hero-copy {
+    min-height: 0;
+    padding-top: 75px;
+    padding-bottom: 40px;
+  }
+  .cover-home .hero-portrait {
+    min-height: 0;
+    padding: 40px 34px 130px;
+  }
+  .cover-open {
+    position: fixed;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: min(380px, calc(100vw - 36px));
+    min-height: 60px;
+    padding: 7px 15px 7px 8px;
+    gap: 10px;
+  }
+}
+@media (max-width: 620px) {
+  .cover-home .hero-copy { padding: 66px 16px 35px; }
+  .cover-home .hero-portrait { padding: 34px 28px 115px; }
+  .cover-home .hero-names { font-size: clamp(69px, 19vw, 100px); }
+  .cover-open-label { font-size: 10px; letter-spacing: .1em; }
+  .cover-open-seal { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-open, .invitation-interior { transition: none; animation: none; }
+}
+
+
+/* Portada actual: textura marfil y papel azul cielo, florales reales en las esquinas. */
+.cover-home .home-hero {
+  background: #F7F3ED url('/texturas/papel-marfil.png') center / 512px 512px repeat;
+}
+.cover-home .hero-copy {
+  background: transparent;
+}
+.cover-home .hero-portrait {
+  background: #D2E7F5 url('/texturas/papel-azul-cielo.webp') center / cover no-repeat;
+}
+.cover-home .home-hero::before,
+.cover-home .home-hero::after,
+.cover-home .hero-portrait::before,
+.cover-home .hero-portrait::after {
+  content: '';
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  filter: none;
+  transform: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: 3;
+}
+.cover-home .home-hero::before {
+  width: 470px; height: 470px; left: -62px; top: -55px; right: auto; bottom: auto;
+  background-image: url('/floral/top-left.webp'); background-position: top left; opacity: .98;
+}
+.cover-home .home-hero::after {
+  width: 270px; height: 270px; left: -74px; bottom: -85px; top: auto; right: auto;
+  background-image: url('/floral/bottom-left.webp'); background-position: bottom left; opacity: .8;
+}
+.cover-home .hero-portrait::before {
+  width: 460px; height: 460px; right: -66px; top: -50px; left: auto; bottom: auto;
+  background-image: url('/floral/top-right.webp'); background-position: top right; opacity: .98;
+}
+.cover-home .hero-portrait::after {
+  width: 245px; height: 245px; right: -76px; bottom: -77px; top: auto; left: auto;
+  background-image: url('/floral/bottom-right.webp'); background-position: bottom right; opacity: .78;
+}
+.cover-home .photo-edge { z-index: 6; }
+.cover-home .hero-copy > * { position: relative; z-index: 5; }
+.cover-home .hero-copy > .eyebrow {font-size: 13px;letter-spacing:.17em;color:#415B70;font-weight:600;}
+.cover-home .hero-date {font-size:16px;letter-spacing:.18em;color:#324B60;}
+.cover-home .hero-bottom-caption {font-size:11px;letter-spacing:.16em;color:#4E687A;}
+.cover-home .hero-photo-caption {font-size:12px;letter-spacing:.15em;color:#415B70;}
+
+/* Nuevo contenido: hero conserva carrusel, el botón tipo sello continúa al final. */
+@media(max-width: 1050px) {
+  .header-inner {width: min(1350px, calc(100% - 42px));}
+  .site-links {gap: 12px;}
+  .site-links a {font-size: 9px;}
+}
+@media(max-width: 930px) {
+  .menu-toggle { display: inline-flex; }
+  .site-links {display:none; position:absolute;top:77px;left:0;right:0;padding:18px 24px;flex-direction:column;align-items:stretch;gap:4px;background:#FAF9F5;box-shadow:0 19px 28px rgba(30,55,74,.11);}
+  .site-links.site-links-open{display:flex;}
+  .site-links a{padding:10px;font-size:12px;text-align:center;}
+}
+@media(max-width:820px) {
+  .cover-home .home-hero::before {width:330px;height:330px;top:-65px;left:-75px;}
+  .cover-home .home-hero::after {width:230px;height:230px;bottom:36%;left:-62px;}
+  .cover-home .hero-portrait::before {width:310px;height:310px;top:-55px;right:-75px;}
+  .cover-home .hero-portrait::after {width:190px;height:190px;bottom:-50px;right:-55px;}
+}
+@media(max-width:620px){
+  .cover-home .home-hero::before {width:220px;height:220px;top:-40px;left:-65px;}
+  .cover-home .home-hero::after {width:145px;height:145px;bottom:45%;left:-50px;opacity:.6;}
+  .cover-home .hero-portrait::before{width:230px;height:230px;top:-50px;right:-60px;}
+  .cover-home .hero-portrait::after{width:150px;height:150px;right:-42px;bottom:-18px;opacity:.65;}
+  .cover-home .hero-copy>.eyebrow{font-size:11px;}
+  .cover-home .hero-photo-caption{font-size:11px;}
+  .cover-home .hero-date{font-size:14px;}
+}

@@ -1,80 +1,86 @@
-# Natalia & Emmanuel — Invitación de boda · Versión 2
+# Invitación Natalia & Emmanuel · Proyecto Next.js completo
 
-Invitación digital Next.js para la boda de **Natalia Nava y Emmanuel Hernández**, el **sábado 13 de febrero de 2027**. Diseño elegante floral en dusty blue, azul polvo, marfil y gris suave. Cinco páginas independientes y animaciones discretas.
+**Boda:** sábado 13 de febrero de 2027. Proyecto independiente del MVP de QFR.
 
-**Proyecto exclusivo:** GitHub `emmanuel-nava359/boda-natalia`, un futuro proyecto nuevo de Vercel y una futura base de datos nueva de Supabase. No modifica ni comparte configuración con el MVP de QFR.
+## Qué trae este paquete
 
-## 1. Ejecutar localmente (Windows 11 / PowerShell)
+- Portada **sin barra de navegación ni pie de página**, con fondo marfil y azul cielo texturizados, adornos florales grandes, tipografías y carrusel automático.
+- Botón al pie de la portada que abre **`/invitacion`** (bienvenida, contador y mensaje).
+- Nuestra historia y nombres de sus padres.
+- Nueva **`/galeria`**: 13 fotografías con aspecto de Polaroid y visor ampliado.
+- **`/el-evento`**: fecha en medallones, ceremonia, recepción, itinerario definitivo con nueve momentos, mapas y código de vestimenta.
+- **`/confirmacion`**: formulario preparado para Supabase; indica claramente que no está activo mientras no exista la conexión.
+- **`/recuerdos`**: galería colaborativa preparada para Supabase, separada de las 13 fotos de los novios.
+- Decoración y texturas incluidas en `public/floral/` y `public/texturas/`.
+- **Carpeta de fotos vacía**, tal como se solicitó: `public/Nat_Emma(1)/`.
 
-Abre la carpeta donde están `package.json`, `app` y `public`. Haz clic en la barra de direcciones del Explorador de Windows, escribe `powershell` y pulsa Enter.
+## Fotos: solo agrega archivos, sin editar código
 
-```powershell
-npm install
-npm run dev
-```
+Dentro de `public/Nat_Emma(1)/`:
 
-Visita http://localhost:3000. Si ese puerto está ocupado, sigue la dirección indicada por Next.js. Para detenerlo, `Ctrl+C`.
+### Carrusel de portada
 
-Necesitas Node.js 20 o superior (preferentemente Node.js 22 LTS).
+`1.jpg`, `2.jpg`, `3.jpg`, `4.webp`, `5.png`… cuantos quieras, numerados sin prefijos. Automático cada 5,6 segundos, fundido suave.
 
-## 2. Añadir las tres fotos de Natalia y Emmanuel
+### Galería del amor (distinta del carrusel)
 
-Dentro del proyecto encontrarás **`public/Nat_Emma(1)/`**. Coloca las fotos de la pareja **en esa carpeta** con los nombres:
+`select_1.jpg`, `select_2.jpg`, …, `select_13.jpg`. También acepta `.jpeg`, `.png`, `.webp`. Se ordenan automáticamente por número. Puedes añadir más después, por ejemplo `select_14.jpg`.
 
-```text
-public/
-└── Nat_Emma(1)/
-    ├── 1.jpg
-    ├── 2.jpg
-    └── 3.jpg
-```
+Nota: usa **un único archivo por número** (no `1.jpg` y `1.png` a la vez). Si la carpeta está vacía, cada sección muestra un mensaje elegante de espera y la aplicación no falla.
 
-También sirven `.jpeg`, `.png` o `.webp`, manteniendo los números `1`, `2` y `3`. Si ya tenías la carpeta `Nat_Emma(1)`, copia sus tres fotografías allí. No es necesario modificar el código. Si la página estaba abierta, recárgala; si no detecta las fotos, detén y vuelve a iniciar `npm run dev`.
+## Cómo reemplazar tu proyecto actual sin perder GitHub
 
-El carrusel es **automático**: cambia de foto cada **5.6 segundos**, con un fundido suave. No muestra flechas ni exige interacción manual. Respeta la preferencia de movimiento reducido del sistema.
+1. Guarda una **copia de seguridad** del proyecto actual.
+2. Descomprime este ZIP en una carpeta aparte.
+3. Copia **todo el contenido** de esa carpeta al proyecto existente, sustituyendo archivos. **Conserva la carpeta oculta `.git` del proyecto antiguo** y no copies su `node_modules`, `.next` ni `.env*` desde ninguna otra carpeta.
+4. **Importante:** al copiar el proyecto nuevo encima del anterior, una carpeta vacía no borra archivos viejos. Si quieres reemplazar todas las fotografías, elimina primero los archivos antiguos dentro de `public/Nat_Emma(1)/` y luego copia tus nuevas imágenes numeradas y `select_`.
+5. Abre PowerShell en la raíz donde está `package.json`, ejecuta:
 
-**Importante:** el ZIP incluye el espacio y la lógica para las fotos, pero **no incluye imágenes de la pareja si llegaron pegadas en el chat sin archivos descargables originales**. Los archivos numerados deben estar en `public/Nat_Emma(1)/`.
+   ```powershell
+   npm install
+   npm run dev
+   ```
 
-## 3. Editar la información de la boda
+6. Abre `http://localhost:3000`. Revisa portada, /invitacion, /galeria, /el-evento y el menú en móvil.
+7. Si todo te gusta, publica:
 
-Edita `lib/wedding.ts`. Ya incluye los nombres completos de los novios, sus padres, la fecha, El Mesón de San Pablo y la dirección. La recepción de **4:30 p. m.** está indicada como *tentativa*. La ceremonia y la mesa de regalos están marcadas como pendientes. El código de vestimenta indica que se eviten los blancos y marfiles, sin imponer otra gama.
+   ```powershell
+   git add -A
+   git commit -m "Actualizar invitacion completa con galeria y cronograma"
+   git push origin main
+   ```
 
-## 4. Estructura
+Vercel volverá a construir automáticamente si ya está conectado al repositorio. **No necesitas crear otro proyecto en Vercel.**
 
-- `/` · Portada, carrusel, cuenta regresiva.
-- `/nuestra-historia` · Historia y padres de ambos.
-- `/el-evento` · Lugar, hora tentativa, ceremonia, vestimenta.
-- `/confirmacion` · RSVP (pendiente de conectar la base).
-- `/recuerdos` · Carrusel y galería para invitados (pendiente de conectar almacenamiento).
+## Cronograma definitivo (fuente: imágenes enviadas)
 
-## 5. Supabase: todavía no conectado
+- 4:00 p. m. — Ceremonia religiosa · Iglesia de San Andrés Chiautla
+- 5:30 p. m. — Recepción · El Mesón de San Pablo
+- 6:00 p. m. — Ceremonia civil
+- 6:35 p. m. — Banquete y rondalla
+- 7:35 p. m. — Brindis y vals
+- 8:00 p. m. — ¡Comienza el baile! · Música en vivo
+- 10:00 p. m. — Corte del pastel
+- 11:15 p. m. — Batucada
+- 1:00 a. m. (domingo 14) — Despedida
 
-Por seguridad, los formularios estarán **deshabilitados** hasta que creemos y conectemos una base **nueva**, independiente de las demás. El proyecto ya incluye `supabase/schema.sql`, `/api/rsvp` y `/api/photos`, pero no aloja ni guarda datos reales en modo de vista previa.
+## Base de datos (para más adelante)
 
-Cuando se configure un proyecto propio de Supabase, agregar variables en el servidor de Vercel, **no** en el navegador ni en GitHub:
+Supabase no queda conectada automáticamente. Para activarla necesitas un **proyecto Supabase exclusivo para la boda** y sus variables de entorno en Vercel, siguiendo `supabase/schema.sql` y `.env.example`.
 
-```text
-SUPABASE_URL=
-SUPABASE_SERVICE_ROLE_KEY=
-PHOTO_UPLOAD_ACCESS_CODE=
-```
+**Nunca subas tus claves a GitHub**. Los formularios aparecen en modo vista previa si no hay conexión; no se almacenan respuestas ni fotografías en ese estado. Antes de abrir cargas públicas agrega controles antispam, un sistema de aprobación y límites de uso.
 
-Las fotos subidas por invitados pasarán primero por moderación y sólo se mostrarán si se aprueban. Antes de abrir la galería públicamente hay que agregar protección antispam y rate limiting.
+## Archivos más útiles
 
-## 6. Publicación, sólo después de aprobar el diseño
+| Qué cambiar | Archivo |
+|---|---|
+| Novios, padres, evento y cronograma | `lib/wedding.ts` |
+| Foto principal y fotos `select_` | `public/Nat_Emma(1)/` |
+| Detección automática de imágenes | `lib/photographs.ts` |
+| Portada y texturas | `app/cover.css` |
+| Galería romántica | `app/galeria/page.tsx`, `components/love-gallery.tsx` |
+| Cronograma y mapa | `app/el-evento/page.tsx`, `components/event-timeline.tsx` |
+| Navegación | `components/site-header.tsx` |
+| Estilos generales | `app/globals.css` |
 
-Subiremos el código exclusivamente a `https://github.com/emmanuel-nava359/boda-natalia`, crearemos un nuevo proyecto Vercel desde ese repositorio y posteriormente una nueva base Supabase. La invitación se puede mantener en los planes gratuitos mientras no se superen sus cuotas.
-
-## Paleta
-
-| Uso | Hex |
-| --- | --- |
-| Marfil cálido | `#F7F5EF` |
-| Azul polvo | `#BED0DB` |
-| Dusty blue | `#90A9BB` |
-| Azul gris | `#A3B1C2` |
-| Verde salvia suave | `#A9B8B2` |
-| Champagne taupe | `#B5A89B` |
-| Azul profundo | `#415B70` |
-
-Tipografías: **Great Vibes**, **Cormorant Garamond**, **DM Sans** (Google Fonts: la fuente requiere internet la primera vez).
+Las imágenes de los novios quedan fuera del ZIP por decisión del usuario. Incluimos solamente ilustraciones florales y texturas utilizadas por la invitación.
