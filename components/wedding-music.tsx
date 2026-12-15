@@ -15,7 +15,7 @@ import { Music2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
  */
 const MUSIC_SRC =
   process.env.NEXT_PUBLIC_WEDDING_MUSIC_URL?.trim() ||
-  'https://www.scottbuckley.com.au/library/wp-content/uploads/2022/07/Moonlight.mp3';
+  '/audio/moonlight.mp3';
 
 const START_VOLUME = 0.38;
 
@@ -86,7 +86,7 @@ export function WeddingMusicProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <MusicContext.Provider value={{ isPlaying, error, volume, start, toggle, setVolume }}>
+    <MusicContext.Provider value={{ isPlaying, wasActivated, error, volume, start, toggle, setVolume }}>
       {children}
       <audio
         ref={audioRef}
