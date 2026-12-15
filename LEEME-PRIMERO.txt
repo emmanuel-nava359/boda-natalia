@@ -1,25 +1,18 @@
-ACTUALIZACION V3 — PORTADA E INVITACION INTERIOR
+NATALIA Y EMMANUEL — V7 CON MÚSICA
 
-Este ZIP es un PARCHE: contiene solo archivos nuevos y modificados.
-No sustituye todo el proyecto y NO incluye tus fotos ni texturas.
+La página integra «Moonlight» de Scott Buckley (CC BY 4.0) y conserva los pétalos, 27 fotos y las secciones anteriores.
 
-1) Conserva una copia de seguridad de tu carpeta actual.
-2) Descomprime el ZIP en la CARPETA RAIZ del proyecto boda-natalia,
-   donde se encuentra package.json. Acepta reemplazar los archivos indicados.
-3) NO borres ni reemplaces app/globals.css ni la carpeta public.
-4) En PowerShell, dentro del proyecto: npm run dev
-5) Abre http://localhost:3000
-   - / = portada sin menu ni pie, con boton al final
-   - /invitacion = contador + mensaje + botones; aqui empieza el menu
-6) Si te gusta, sube con:
-   git add app/page.tsx app/layout.tsx app/cover.css app/invitacion/page.tsx components/site-chrome.tsx components/site-header.tsx
-   git commit -m "Separar portada y apertura de invitacion"
-   git push origin main
+IMPORTANTE: el ZIP NO incluye el archivo MP3. El reproductor intenta usar el archivo alojado en el sitio oficial del compositor, pero para garantizar que funcione, lee public/audio/LEEME-MOONLIGHT.txt y coloca allí moonlight.mp3.
 
-El sitio de Vercel conectado a main se actualizara automaticamente.
+Copia este proyecto ENCIMA de la carpeta de tu proyecto actual; conserva .git y las fotos de portada 1.jpg, 2.jpg... (no están incluidas).
 
-IMPORTANTE: Si tienes cambios SIN SUBIR a GitHub en alguno de los 3
-archivos que este parche reemplaza (app/page.tsx, app/layout.tsx,
-components/site-header.tsx), revisalos antes de sobrescribir.
+En PowerShell:
+  npm install
+  npm run dev
 
-Las demás páginas, las fotografías y los estilos de globals.css no se modifican.
+Abre localhost:3000, pulsa «Abrir invitación» y comprueba el sonido. Después despliega:
+  git add -A
+  git commit -m "Agregar musica romantica V7"
+  git push origin main
+
+Recuerda: las confirmaciones en Google Sheets siguen pendientes de conexión (ver CONFIGURAR-GOOGLE-SHEETS.md).

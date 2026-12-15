@@ -1,7 +1,6 @@
-CARPETA PARA LAS FOTOS: public/Nat_Emma(1)/
+DOS GRUPOS INDEPENDIENTES DE IMAGENES
 
-Carrusel automático: 1.jpg, 2.jpg, 3.jpg, 4.jpg, ... (numeración consecutiva recomendada).
-Galería del amor: select_1.jpg, select_2.jpg, ... select_13.jpg.
-Formatos admitidos: jpg, jpeg, png y webp. No mezcles extensiones para el mismo número.
+1) PORTADA: 1.jpg, 2.jpg, 3.jpg, etc. YA deben existir en tu proyecto actual. No se incluyen en el ZIP, para no reemplazarlas.
+2) LINEA DEL TIEMPO: las 27 fotos incluidas y organizadas por capitulos, desde select_1 hasta final3. Consulta ORDEN-DE-FOTOS.md para el listado completo.
 
-La carpeta va VACÍA en esta entrega para que puedas añadir tus imágenes originales.
+Puedes agregar mas fotografias a la historia editando lib/love-story.ts y poniendo los nuevos archivos en public/Nat_Emma(1)/.

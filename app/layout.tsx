@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './cover.css';
+import './music.css';
 import SiteChrome from '@/components/site-chrome';
 import { wedding } from '@/lib/wedding';
 

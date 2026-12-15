@@ -1,5 +1,6 @@
-import Link from 'next/link';
-import { Heart, MailOpen, MapPin } from 'lucide-react';
+import { Heart, MapPin } from 'lucide-react';
+import Petals from '@/components/petals';
+import OpenInvitation from '@/components/open-invitation';
 import PhotoCarousel from '@/components/photo-carousel';
 import Ornament from '@/components/ornament';
 import { getCouplePhotos } from '@/lib/photographs';
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <div className="cover-home">
       <section className="home-hero" aria-label="Portada de la invitación de Natalia y Emmanuel">
+        <Petals/>
         <div className="hero-copy">
           <p className="eyebrow">TENEMOS ALGO HERMOSO QUE CELEBRAR</p>
           <p className="hero-kicker">Con mucha ilusión anunciamos</p>
@@ -25,11 +27,7 @@ export default function Home() {
           <div className="photo-edge"><PhotoCarousel photos={photos} /></div>
           <span className="hero-photo-caption">UN AMOR PARA SIEMPRE <Heart size={12} fill="currentColor" /></span>
         </div>
-        <Link className="cover-open" href="/invitacion" aria-label="Abrir la invitación de Natalia y Emmanuel">
-          <span className="cover-open-seal"><MailOpen size={23} strokeWidth={1.5} /></span>
-          <span className="cover-open-label">Abrir nuestra invitación</span>
-          <span aria-hidden="true" className="cover-open-arrow">↗</span>
-        </Link>
+        <OpenInvitation />
       </section>
     </div>
   );

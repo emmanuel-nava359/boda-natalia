@@ -1,86 +1,56 @@
-# Invitación Natalia & Emmanuel · Proyecto Next.js completo
+# Natalia & Emmanuel · Invitación digital V7
 
-**Boda:** sábado 13 de febrero de 2027. Proyecto independiente del MVP de QFR.
+Proyecto completo Next.js + React + TypeScript, conservando la estética azul empolvado, papel marfil, pétalos, carrusel y la línea del tiempo de 27 fotografías de la V6.
 
-## Qué trae este paquete
+## Qué cambió en V7
+- **Música de fondo:** «Moonlight», de Scott Buckley, piano y cuerdas, CC BY 4.0. **Se activa al pulsar «Abrir invitación»**, sin reproducción invasiva antes del clic.
+- **Reproductor persistente:** no se reinicia al cambiar de páginas usando los enlaces de Next.js. Botón de pausa/reproducción en esquina inferior derecha; control de volumen en pantallas amplias (inicia al 38%). En la portada no aparece antes de abrir la invitación.
+- **Crédito permanente:** aparece en el pie de las páginas interiores, con enlaces al autor y licencia.
+- **Respetamos lo anterior:** no se cambiaron fotografías, narrativa, horarios, pétalos ni configuración de RSVP en Google Sheets.
 
-- Portada **sin barra de navegación ni pie de página**, con fondo marfil y azul cielo texturizados, adornos florales grandes, tipografías y carrusel automático.
-- Botón al pie de la portada que abre **`/invitacion`** (bienvenida, contador y mensaje).
-- Nuestra historia y nombres de sus padres.
-- Nueva **`/galeria`**: 13 fotografías con aspecto de Polaroid y visor ampliado.
-- **`/el-evento`**: fecha en medallones, ceremonia, recepción, itinerario definitivo con nueve momentos, mapas y código de vestimenta.
-- **`/confirmacion`**: formulario preparado para Supabase; indica claramente que no está activo mientras no exista la conexión.
-- **`/recuerdos`**: galería colaborativa preparada para Supabase, separada de las 13 fotos de los novios.
-- Decoración y texturas incluidas en `public/floral/` y `public/texturas/`.
-- **Carpeta de fotos vacía**, tal como se solicitó: `public/Nat_Emma(1)/`.
+## Importante sobre el MP3
+Esta distribución contiene **el código completo pero NO contiene el archivo de audio**: el entorno no permitió descargar el MP3 original. Sin configuración, el reproductor intenta reproducir el **archivo original alojado en el sitio oficial de Scott Buckley**:
 
-## Fotos: solo agrega archivos, sin editar código
+`https://www.scottbuckley.com.au/library/wp-content/uploads/2022/07/Moonlight.mp3`
 
-Dentro de `public/Nat_Emma(1)/`:
+El audio puede funcionar inmediatamente, pero esta modalidad depende de la disponibilidad y las políticas de acceso del servidor de Scott Buckley. **Para un funcionamiento fiable en Vercel, recomendamos la instalación local del MP3:**
 
-### Carrusel de portada
+1. Abre https://www.scottbuckley.com.au/library/moonlight/
+2. Haz clic en **MP3 (Full Mix)** y descarga el archivo publicado por el compositor.
+3. Colócalo en `public/audio/moonlight.mp3` (respetando el nombre).
+4. Crea o actualiza `.env.local` en tu computadora con:
 
-`1.jpg`, `2.jpg`, `3.jpg`, `4.webp`, `5.png`… cuantos quieras, numerados sin prefijos. Automático cada 5,6 segundos, fundido suave.
+   `NEXT_PUBLIC_WEDDING_MUSIC_URL=/audio/moonlight.mp3`
 
-### Galería del amor (distinta del carrusel)
+5. En **Vercel → Proyecto boda-natalia → Settings → Environment Variables**, crea `NEXT_PUBLIC_WEDDING_MUSIC_URL` con valor `/audio/moonlight.mp3` para Production, y vuelve a desplegar el sitio.
 
-`select_1.jpg`, `select_2.jpg`, …, `select_13.jpg`. También acepta `.jpeg`, `.png`, `.webp`. Se ordenan automáticamente por número. Puedes añadir más después, por ejemplo `select_14.jpg`.
+Si el archivo no se encuentra, el reproductor informará que la música no está disponible. Consulta `public/audio/LEEME-MOONLIGHT.txt`.
 
-Nota: usa **un único archivo por número** (no `1.jpg` y `1.png` a la vez). Si la carpeta está vacía, cada sección muestra un mensaje elegante de espera y la aplicación no falla.
+## Atribución requerida
 
-## Cómo reemplazar tu proyecto actual sin perder GitHub
+«Moonlight» por Scott Buckley, bajo licencia **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+- Página y descarga oficial: https://www.scottbuckley.com.au/library/moonlight/
+- Licencia: https://creativecommons.org/licenses/by/4.0/
+- Créditos visibles en el footer. No alteramos la grabación.
 
-1. Guarda una **copia de seguridad** del proyecto actual.
-2. Descomprime este ZIP en una carpeta aparte.
-3. Copia **todo el contenido** de esa carpeta al proyecto existente, sustituyendo archivos. **Conserva la carpeta oculta `.git` del proyecto antiguo** y no copies su `node_modules`, `.next` ni `.env*` desde ninguna otra carpeta.
-4. **Importante:** al copiar el proyecto nuevo encima del anterior, una carpeta vacía no borra archivos viejos. Si quieres reemplazar todas las fotografías, elimina primero los archivos antiguos dentro de `public/Nat_Emma(1)/` y luego copia tus nuevas imágenes numeradas y `select_`.
-5. Abre PowerShell en la raíz donde está `package.json`, ejecuta:
+## Fotos
+El paquete contiene las 27 fotos de la línea del tiempo en `public/Nat_Emma(1)`. **No contiene `1.jpg`, `2.jpg`, `3.jpg`... del carrusel de portada**: cópialas de tu proyecto anterior. Consulta `ORDEN-DE-FOTOS.md` para el relato.
 
-   ```powershell
-   npm install
-   npm run dev
-   ```
+## Instalación y despliegue
+1. **Haz copia de seguridad** de tu carpeta actual. Descomprime el ZIP y copia su contenido encima de la carpeta que ya tiene `.git`, conservando `.git` y las fotografías numéricas del carrusel.
+2. En PowerShell: `npm install`, después `npm run dev`.
+3. Abre `http://localhost:3000`: entra en la portada, presiona «Abrir invitación» y comprueba la reproducción; abre `/galeria`, `/el-evento` y ` /confirmacion` para revisar continuidad.
+4. Para publicar tras comprobar: `git add -A`, `git commit -m "Agregar musica romantica a invitacion V7"`, `git push origin main`.
 
-6. Abre `http://localhost:3000`. Revisa portada, /invitacion, /galeria, /el-evento y el menú en móvil.
-7. Si todo te gusta, publica:
+## Google Sheets y fotos de invitados
+La conexión a Google Sheets de V5/V6 **continúa pendiente de activar** mediante `CONFIGURAR-GOOGLE-SHEETS.md`. No se han añadido claves ni credenciales. La carga de fotografías de los invitados requiere su configuración posterior en Supabase.
 
-   ```powershell
-   git add -A
-   git commit -m "Actualizar invitacion completa con galeria y cronograma"
-   git push origin main
-   ```
+## Cambios técnicos
+- `components/wedding-music.tsx`: reproductor y contexto global.
+- `components/open-invitation.tsx`: componente cliente que arranca música con el clic de apertura.
+- `components/site-chrome.tsx`: mantiene el reproductor montado al navegar.
+- `app/music.css`: estilo del reproductor.
+- `components/site-footer.tsx`: créditos.
+- `.env.example` y `public/audio/LEEME-MOONLIGHT.txt`: configuración de audio local.
 
-Vercel volverá a construir automáticamente si ya está conectado al repositorio. **No necesitas crear otro proyecto en Vercel.**
-
-## Cronograma definitivo (fuente: imágenes enviadas)
-
-- 4:00 p. m. — Ceremonia religiosa · Iglesia de San Andrés Chiautla
-- 5:30 p. m. — Recepción · El Mesón de San Pablo
-- 6:00 p. m. — Ceremonia civil
-- 6:35 p. m. — Banquete y rondalla
-- 7:35 p. m. — Brindis y vals
-- 8:00 p. m. — ¡Comienza el baile! · Música en vivo
-- 10:00 p. m. — Corte del pastel
-- 11:15 p. m. — Batucada
-- 1:00 a. m. (domingo 14) — Despedida
-
-## Base de datos (para más adelante)
-
-Supabase no queda conectada automáticamente. Para activarla necesitas un **proyecto Supabase exclusivo para la boda** y sus variables de entorno en Vercel, siguiendo `supabase/schema.sql` y `.env.example`.
-
-**Nunca subas tus claves a GitHub**. Los formularios aparecen en modo vista previa si no hay conexión; no se almacenan respuestas ni fotografías en ese estado. Antes de abrir cargas públicas agrega controles antispam, un sistema de aprobación y límites de uso.
-
-## Archivos más útiles
-
-| Qué cambiar | Archivo |
-|---|---|
-| Novios, padres, evento y cronograma | `lib/wedding.ts` |
-| Foto principal y fotos `select_` | `public/Nat_Emma(1)/` |
-| Detección automática de imágenes | `lib/photographs.ts` |
-| Portada y texturas | `app/cover.css` |
-| Galería romántica | `app/galeria/page.tsx`, `components/love-gallery.tsx` |
-| Cronograma y mapa | `app/el-evento/page.tsx`, `components/event-timeline.tsx` |
-| Navegación | `components/site-header.tsx` |
-| Estilos generales | `app/globals.css` |
-
-Las imágenes de los novios quedan fuera del ZIP por decisión del usuario. Incluimos solamente ilustraciones florales y texturas utilizadas por la invitación.
+**Limitaciones de verificación:** se comprobaron sintaxis y referencias; la compilación completa debe probarse en el equipo del usuario. Este ZIP no ha modificado GitHub ni la página de Vercel.

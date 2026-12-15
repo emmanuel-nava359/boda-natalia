@@ -313,3 +313,147 @@ img{max-width:100%}
  .love-empty{padding:66px 15px;}
  .love-empty h2{font-size:36px;}
 }
+
+/* V5: cita de bienvenida, como una hoja interior de la invitación */
+.verse-intro{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(64px,8vw,110px) 22px clamp(60px,7vw,100px);
+  text-align:center;
+  background:#f8f5ed url('/texturas/papel-marfil.png') center/520px repeat;
+}
+.verse-intro::before,.verse-intro::after{
+  content:'';position:absolute;width:270px;height:270px;top:-66px;left:-72px;
+  background:url('/floral/top-left.webp') top left/contain no-repeat;opacity:.7;pointer-events:none;
+}
+.verse-intro::after{left:auto;right:-83px;top:auto;bottom:-60px;background-image:url('/floral/bottom-right.webp');}
+.verse-intro-inner{position:relative;z-index:1;max-width:770px;margin:auto;}
+.verse-ornament{font:44px var(--serif);color:#8ca9b7;display:block;margin-bottom:14px;}
+.verse-intro blockquote{margin:21px 0;font:italic 400 clamp(30px,4vw,52px)/1.28 var(--serif);color:#415b70;}
+.verse-citation{font:600 11px/1.6 var(--sans);letter-spacing:.18em;color:#8198a6;margin:25px 0 0;}
+@media(max-width:620px){.verse-intro::before,.verse-intro::after{width:155px;height:155px;opacity:.42;}.verse-intro blockquote{font-size:32px;}}
+
+/* V5 — Galería romántica: relato visual alternado, sin fotos apiladas. */
+.love-storyline { position:relative;max-width:1060px;margin:0 auto;padding:4px 10px 50px; }
+.love-storyline::before {content:'';position:absolute;top:20px;bottom:120px;left:50%;border-left:1px solid #9fb5bc80;transform:translateX(-50%);}
+.love-story-chapter {position:relative;display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:center;min-height:370px;margin:24px 0 44px;}
+.love-story-node {grid-column:2;grid-row:1;z-index:2;width:37px;height:37px;border:1px solid #a7bec7;background:#f8f6f1;border-radius:50%;display:grid;place-items:center;color:#799aac;margin:auto;box-shadow:0 0 0 6px #f8f6f1;}
+.love-story-photo {position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid #d8ddd8;background:#fffdf9;padding:13px 13px 19px;box-shadow:0 17px 44px #425d6e25;cursor:zoom-in;max-width:395px;width:100%;color:#59768a;transition:transform .28s ease,box-shadow .28s ease;}
+.love-story-photo:hover {transform:translateY(-6px) rotate(0deg);box-shadow:0 24px 48px #425d6e38;}
+.love-story-photo-frame {position:relative;display:block;aspect-ratio:4 / 4.6;background:#dfe8e8;overflow:hidden;}
+.love-story-photo-frame img{object-fit:cover;object-position:center 40%;transition:transform .65s ease;}
+.love-story-photo:hover .love-story-photo-frame img {transform:scale(1.035);}
+.love-story-photo-index {font:italic 20px/1.1 var(--serif);color:#7c97a4;margin-top:6px;text-align:center;}
+.love-story-words {grid-row:1;text-align:left;padding:25px clamp(8px,3vw,40px);}
+.love-story-chapter-label {font:600 11px/1.5 var(--sans);letter-spacing:.22em;color:#8faab7;}
+.love-story-words p {font:italic clamp(28px,3vw,45px)/1.12 var(--serif);color:#4c6879;margin:17px 0 10px;}
+.love-story-line-decoration {font:33px var(--serif);color:#9bb5bf;}
+.love-story-left .love-story-photo {grid-column:1;grid-row:1;justify-self:end;transform:rotate(-1.2deg);}
+.love-story-left .love-story-words {grid-column:3;}
+.love-story-right .love-story-photo {grid-column:3;grid-row:1;justify-self:start;transform:rotate(1.4deg);}
+.love-story-right .love-story-words {grid-column:1;text-align:right;}
+.love-story-left .love-story-photo:hover,.love-story-right .love-story-photo:hover {transform:translateY(-6px) rotate(0);}
+.love-story-ending {position:relative;z-index:1;margin:30px auto 0;max-width:330px;background:#f8f6f1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;color:#7997a6;padding:18px;}
+.love-story-ending p {font:54px/1 var(--script);color:#4c6879;margin:5px 0 0;}
+.love-story-ending span{font:600 10px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;}
+@media(max-width:740px){
+  .love-storyline{padding:1px 0 40px;}
+  .love-storyline::before{left:20px;bottom:110px;}
+  .love-story-chapter{grid-template-columns:42px minmax(0,1fr);min-height:0;margin:20px 0 72px;align-items:start;row-gap:15px;}
+  .love-story-node{grid-column:1;grid-row:1;align-self:start;margin-top:24px;width:31px;height:31px;}
+  .love-story-left .love-story-photo,.love-story-right .love-story-photo{grid-column:2;grid-row:1;justify-self:center;width:min(100%,360px);transform:rotate(0);}
+  .love-story-left .love-story-words,.love-story-right .love-story-words{grid-column:2;grid-row:2;text-align:center;padding:6px 7px;}
+  .love-story-words p{font-size:31px;margin:9px 0 0;}
+  .love-story-ending p{font-size:46px;}
+}
+@media(prefers-reduced-motion:reduce){.love-story-photo,.love-story-photo-frame img{transition:none;}}
+
+/* V5 — pequeña nota de privacidad y total de asistentes */
+.rsvp-total {display:flex;align-items:center;gap:12px;padding:15px 18px;background:#ecf3f5;color:#4f6d80;font:15px var(--sans);border-left:3px solid #9bb4c1;}
+.rsvp-privacy-note {font:13px/1.6 var(--sans);color:#728796;text-align:center;padding:15px 14px 0;margin:0;}
+
+/* V6 — «Galería de nuestro amor»: siete etapas, una historia. */
+.journey-gallery-section {
+  background:radial-gradient(ellipse at 50% 2%,#eaf2f4 0%,#f8f6f2 28%,#f6f3ed 100%);
+  padding:72px 0 108px;
+  overflow:hidden;
+}
+.journey-introduction{text-align:center;max-width:780px;margin:0 auto 80px;}
+.journey-introduction>.small-snowflake{display:block;font:43px var(--serif);color:#a6b9c1;margin-bottom:7px;}
+.journey-introduction h2{font:400 clamp(44px,6vw,76px)/1.04 var(--serif);color:#354e61;margin:16px 0 18px;}
+.journey-introduction h2 em{color:#87a5b7;font-weight:400;}
+.journey-introduction>p:not(.eyebrow){font:clamp(21px,2.2vw,26px)/1.48 var(--serif);color:#667f90;margin:0 auto;max-width:720px;}
+.journey-intro-hint{display:block;margin-top:24px;font:600 10px/1.7 var(--sans);letter-spacing:.08em;color:#89a1ad;}
+.journey-story{position:relative;max-width:1120px;margin:auto;}
+.journey-story:before{content:'';position:absolute;top:0;bottom:100px;left:50%;width:1px;background:linear-gradient(#e8e2da,#9bb9c3 8%,#a5c2cc 92%,#e8e2da);transform:translateX(-50%);opacity:.55;pointer-events:none;}
+.journey-chapter{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:clamp(48px,8vw,110px);align-items:start;min-height:430px;margin:0 0 120px;padding:38px 0;}
+.journey-chapter-reverse{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);}
+.journey-chapter:before{content:'✳';position:absolute;top:52px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:42px;height:42px;border:1px solid #adc5c9;border-radius:50%;background:#faf8f4;color:#8daab9;font:22px/1 var(--serif);box-shadow:0 0 0 11px #f7f5ef;z-index:1;}
+.journey-chapter-narrative{position:relative;z-index:1;grid-column:1;grid-row:1;padding:38px 0 10px 6px;}
+.journey-chapter-reverse .journey-chapter-narrative{grid-column:2;padding-left:0;padding-right:4px;}
+.journey-chapter-album{grid-column:2;grid-row:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,1.7vw,23px);align-items:start;}
+.journey-chapter-reverse .journey-chapter-album{grid-column:1;}
+.journey-chapter-number{font:400 clamp(65px,8vw,125px)/.76 var(--serif);color:#c0d5db90;display:block;margin-bottom:22px;letter-spacing:-.05em;}
+.journey-eyebrow{font:600 10px/1.6 var(--sans);letter-spacing:.24em;color:#93aab6;}
+.journey-chapter h3{font:400 clamp(37px,4.2vw,58px)/1.02 var(--serif);color:#3b566b;margin:15px 0;max-width:420px;}
+.journey-ornament{font:29px/1 var(--serif);color:#afc0c3;margin:10px 0 16px;}
+.journey-chapter-narrative>p{font:clamp(20px,2vw,24px)/1.55 var(--serif);color:#667f8f;margin:0 0 25px;max-width:440px;}
+.journey-chapter-narrative blockquote{padding-left:18px;margin:0;max-width:420px;border-left:2px solid #abc4ca;font:italic clamp(23px,2.4vw,29px)/1.25 var(--serif);color:#83a1b2;}
+.journey-picture{min-width:0;display:block;border:0;background:transparent;text-align:center;padding:0;cursor:zoom-in;position:relative;color:#6a8795;transition:transform .3s ease;}
+.journey-picture:nth-child(3n+1){transform:rotate(-1.35deg);}
+.journey-picture:nth-child(3n+2){transform:rotate(1.25deg) translateY(10px);}
+.journey-picture:nth-child(3n){transform:rotate(-.65deg) translateY(-5px);}
+.journey-picture:hover{transform:translateY(-6px) rotate(0deg);z-index:2;}
+.journey-picture-mat{display:block;background:#fffdfa;padding:9px 9px 13px;border:1px solid #e0e2dc;box-shadow:0 14px 34px #49647424,0 2px 7px #536e8415;}
+.journey-picture-image{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(120deg,#dee8e8,#c5d5d9);}
+.journey-picture-image img{object-fit:cover;object-position:center 40%;transition:transform .55s ease;}
+.journey-picture:hover img{transform:scale(1.05);}
+.journey-picture-landscape{grid-column:span 2;max-width:88%;justify-self:center;width:100%;}
+.journey-picture-landscape .journey-picture-image{aspect-ratio:16/10;}
+.journey-picture-featured{grid-column:span 2;max-width:94%;justify-self:center;width:100%;}
+.journey-picture-featured .journey-picture-image{aspect-ratio:15/10;}
+.journey-picture-caption{display:block;padding:11px 5px 0;font:italic clamp(18px,1.8vw,23px)/1.13 var(--serif);color:#748e9c;}
+.journey-album-el-comienzo .journey-picture:first-child {grid-row:span 2;align-self:center;}
+.journey-album-el-comienzo .journey-picture:nth-child(2) {grid-column:2;}
+.journey-album-el-comienzo .journey-picture:nth-child(3) {grid-column:2;}
+.journey-album-el-comienzo .journey-picture-landscape {max-width:100%;}
+.journey-album-el-comienzo .journey-picture:first-child .journey-picture-image{aspect-ratio:3/5;}
+.journey-album-para-siempre .journey-picture-featured .journey-picture-image{aspect-ratio:4/5;max-height:650px;}
+.journey-album-el-mar .journey-picture-featured .journey-picture-image{aspect-ratio:16/9;}
+.journey-epilogue{position:relative;z-index:2;max-width:600px;text-align:center;padding:50px 30px 60px;margin:0 auto;background:#fbf9f5eb;border:1px solid #dde6e5;box-shadow:0 20px 45px #60839319;display:flex;flex-direction:column;align-items:center;gap:13px;color:#7392a2;}
+.journey-epilogue p{font:italic 27px/1.26 var(--serif);margin:0;color:#6e8f9e;}
+.journey-epilogue strong{font:normal clamp(52px,7vw,74px)/1.15 var(--script);color:#446277;}
+.journey-epilogue strong i{font:normal 35px var(--serif);margin:0 8px;color:#9db5ba;}
+.journey-epilogue small{font:600 11px/1.4 var(--sans);letter-spacing:.22em;}
+@media(max-width:940px){
+  .journey-story:before {left:25px;}
+  .journey-chapter,.journey-chapter-reverse{grid-template-columns:1fr;gap:18px;margin:0 0 86px;padding-left:62px;}
+  .journey-chapter:before{left:25px;top:45px;}
+  .journey-chapter-narrative,.journey-chapter-reverse .journey-chapter-narrative{grid-column:1;grid-row:1;padding:5px 0 0;}
+  .journey-chapter-album,.journey-chapter-reverse .journey-chapter-album{grid-column:1;grid-row:2;max-width:650px;width:100%;}
+  .journey-chapter-number{font-size:72px;margin-bottom:12px;}
+  .journey-chapter h3{max-width:650px;}
+  .journey-chapter-narrative>p,.journey-chapter-narrative blockquote{max-width:650px;}
+}
+@media(max-width:620px){
+  .journey-gallery-section{padding:50px 0 70px;}
+  .journey-introduction{padding:0 4px;margin-bottom:54px;}
+  .journey-introduction h2{font-size:49px;}
+  .journey-intro-hint{font-size:9px;}
+  .journey-story:before{left:13px;}
+  .journey-chapter,.journey-chapter-reverse{padding:20px 0 0 35px;margin-bottom:65px;}
+  .journey-chapter:before{left:13px;top:27px;width:30px;height:30px;box-shadow:0 0 0 5px #f7f5ef;font-size:18px;}
+  .journey-chapter-number{font-size:58px;}
+  .journey-chapter h3{font-size:40px;}
+  .journey-chapter-narrative>p{font-size:20px;line-height:1.43;}
+  .journey-chapter-narrative blockquote{font-size:22px;}
+  .journey-chapter-album{gap:12px;}
+  .journey-picture-mat{padding:5px 5px 8px;}
+  .journey-picture-caption{font-size:15px;padding-top:7px;}
+  .journey-picture-landscape,.journey-picture-featured{max-width:100%;}
+  .journey-album-el-comienzo .journey-picture:first-child{grid-row:auto;}
+  .journey-epilogue{margin-left:25px;padding:34px 12px;}
+  .journey-epilogue strong{font-size:45px;}
+  .journey-epilogue p{font-size:24px;}
+}
+@media(prefers-reduced-motion:reduce){.journey-picture,.journey-picture-image img{transition:none;}}

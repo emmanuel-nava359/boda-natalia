@@ -189,3 +189,117 @@
   .cover-home .hero-photo-caption{font-size:11px;}
   .cover-home .hero-date{font-size:14px;}
 }
+
+/* V5 — Portada: insignia caligráfica, pétalos y mejor legibilidad. */
+.cover-home .hero-copy > .eyebrow {
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 600;
+  letter-spacing: .125em;
+  color: #324B60;
+}
+.cover-home .hero-bottom-caption {
+  font-size: clamp(12px, 1vw, 15px);
+  letter-spacing: .14em;
+  font-weight: 600;
+  color: #42596D;
+}
+.cover-home .cover-open {
+  min-width: min(340px, calc(100% - 34px));
+  padding: 11px 29px 11px 12px;
+  gap: 18px;
+  min-height: 76px;
+  border: 1px solid rgba(167, 148, 124, .8);
+  border-radius: 46px 9px 46px 9px;
+  background: linear-gradient(115deg,#fcfaf4 2%,#f2ebdf 53%,#e9e5dc 100%);
+  box-shadow: 0 15px 35px #344e6029, 0 1px 0 #fff inset, 0 0 0 4px #fff9ef9e inset;
+  color: #324b60;
+}
+.cover-home .cover-open::before {
+  content: '';
+  position: absolute;
+  border: 1px solid #9db4c2;
+  border-radius: inherit;
+  inset: 5px;
+  opacity: .65;
+  pointer-events: none;
+}
+.cover-home .cover-open:hover {
+  background: linear-gradient(115deg,#fffdf9,#e6f0f2);
+  box-shadow:0 19px 42px #344e603b,0 0 0 4px #fff9ef9e inset;
+}
+.cover-home .cover-open-seal {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border: 2px double #adc1c9;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%,#f7fbfa,#c9dee4);
+  font: 23px/1 var(--script);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 7px #4e708030;
+}
+.cover-home .cover-open-seal i {font:italic 14px var(--serif);margin-inline:3px;}
+.cover-open-text {display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:1;}
+.cover-home .cover-open-caption {font:italic 16px/1.05 var(--serif);letter-spacing:.01em;color:#6e8491;}
+.cover-home .cover-open-label {font:600 12px/1.3 var(--sans);letter-spacing:.15em;}
+.cover-home .cover-open-arrow {font:23px/1 var(--serif);color:#8daabb;}
+.wedding-petals {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8;}
+.wedding-petal {
+  display:block;
+  position:absolute;
+  top:-25px;
+  background:linear-gradient(130deg,#ffffffd4 0%,#e6f0f4ac 52%,#a4bdce9c 100%);
+  box-shadow:0 1px 3px #51738a20;
+  border:1px solid #ffffff65;
+  border-radius:85% 3% 75% 14%;
+  opacity:0;
+  animation: petals-fall 26s linear infinite;
+  transform-origin:center center;
+}
+@keyframes petals-fall {
+  0% {opacity:0;transform:translate3d(0,-3vh,0) rotate(10deg);}
+  10% {opacity:.43;}
+  79% {opacity:.32;}
+  100% {opacity:0;transform:translate3d(var(--drift,50px),112vh,0) rotate(570deg);}
+}
+@media(max-width:620px){
+  .cover-home .hero-copy>.eyebrow {font-size:12px;line-height:1.5;letter-spacing:.09em;}
+  .cover-home .hero-bottom-caption {font-size:12px;}
+  .cover-home .cover-open {min-width:0;width:min(355px,calc(100vw - 38px));min-height:69px;padding:7px 14px 7px 8px;gap:10px;}
+  .cover-home .cover-open-label {font-size:11px;letter-spacing:.10em;}
+  .cover-home .cover-open-caption {font-size:14px;}
+  .cover-home .cover-open-seal {width:44px;height:44px;font-size:20px;}
+  .wedding-petal:nth-child(2n) {display:none;}
+}
+@media(prefers-reduced-motion:reduce){.wedding-petals{display:none;}}
+
+/* V6 — lluvia visible en toda la cubierta, suave en color y fuerte en presencia. */
+.cover-home .wedding-petals {z-index:9;inset:0;overflow:hidden;isolation:isolate;}
+.cover-home .wedding-petal {
+  top:-38px;
+  opacity:0;
+  background:radial-gradient(ellipse at 28% 24%,#fffdfbeb 1%,var(--petal-color, #f9d4df) 56%,#9dabbdaa 100%);
+  border:1px solid #fffdf5ae;
+  border-radius:72% 9% 73% 18%;
+  box-shadow:inset 2px 1px 3px #fffdf5b8, 0 2px 6px #566d862e;
+  animation-name:romantic-petals-fall;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  will-change:transform,opacity;
+}
+@keyframes romantic-petals-fall {
+  0% {opacity:0;transform:translate3d(0,-8vh,0) rotate(-25deg) scale(.82);}
+  7% {opacity:var(--petal-opacity,.68);}
+  27% {transform:translate3d(calc(var(--drift,50px) * .3),28vh,0) rotate(125deg) scale(1);}
+  52% {transform:translate3d(calc(var(--drift,50px) * -.25),55vh,0) rotate(245deg) scale(.93);}
+  80% {opacity:var(--petal-opacity,.68);}
+  100% {opacity:0;transform:translate3d(var(--drift,50px),115vh,0) rotate(585deg) scale(.87);}
+}
+@media(max-width:620px){
+  .cover-home .wedding-petal:nth-child(2n){display:block;}
+  .cover-home .wedding-petal:nth-child(n+28){display:none;}
+}
+@media(prefers-reduced-motion:reduce){.cover-home .wedding-petals{display:none;}}

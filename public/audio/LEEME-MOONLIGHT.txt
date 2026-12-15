@@ -1,0 +1,20 @@
+OPCIÓN RECOMENDADA PARA MÚSICA SIN DEPENDER DE SITIOS EXTERNOS
+
+1. Entra a https://www.scottbuckley.com.au/library/moonlight/
+2. Haz clic en «MP3 (Full Mix)» y descarga la grabación oficial.
+3. Guarda el archivo como: public/audio/moonlight.mp3
+4. En la raíz del proyecto crea/edita .env.local y agrega:
+   NEXT_PUBLIC_WEDDING_MUSIC_URL=/audio/moonlight.mp3
+5. En Vercel → Project → Settings → Environment Variables agrega esa misma variable
+   para Production y vuelve a desplegar. NUNCA subas .env.local a GitHub.
+
+Por defecto, si no se configura la variable, el reproductor usa el MP3 alojado
+por el propio autor, cuya dirección es:
+https://www.scottbuckley.com.au/library/wp-content/uploads/2022/07/Moonlight.mp3
+
+Puede funcionar directamente en la web, pero la opción local es más fiable y
+no depende de que el servidor del autor permita incrustarlo desde otro dominio.
+
+Música: “Moonlight” — Scott Buckley (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+El crédito ya está visible en el pie de todas las páginas interiores.

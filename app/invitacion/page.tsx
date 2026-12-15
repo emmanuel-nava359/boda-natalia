@@ -9,6 +9,14 @@ export const metadata: Metadata = { title: 'Nuestra invitación' };
 export default function Invitacion() {
   return (
     <div className="invitation-interior">
+      <section className="verse-intro" aria-label="Versículo sobre el amor">
+        <div className="verse-intro-inner">
+          <span className="verse-ornament" aria-hidden="true">❦</span>
+          <p className="eyebrow">UN AMOR PARA TODA LA VIDA</p>
+          <blockquote>“Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos.”</blockquote>
+          <p className="verse-citation">CANTARES 8:7 · REINA-VALERA 1909</p>
+        </div>
+      </section>
       <section className="countdown-panel">
         <p className="eyebrow eyebrow-light">CONTANDO LOS DÍAS</p>
         <h1>La magia está por comenzar</h1>

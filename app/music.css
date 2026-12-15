@@ -1,0 +1,67 @@
+/* V7 · Reproductor discreto, persistente y accesible. */
+.wedding-music-control {
+  position: fixed;
+  z-index: 90;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 15px 8px 8px;
+  border: 1px solid rgba(160, 181, 194, .67);
+  border-radius: 999px;
+  background: rgba(250, 248, 242, .94);
+  color: #445F74;
+  box-shadow: 0 9px 25px rgba(43, 71, 90, .15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.music-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #A7BEC8;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #E9F1F2, #D4E4EB);
+  color: #405D72;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.music-toggle:hover { transform: scale(1.06); background: #F5F9F9; }
+.music-toggle:focus-visible, .music-volume-wrap input:focus-visible {
+  outline: 2px solid #4C7894;
+  outline-offset: 3px;
+}
+.music-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.music-meta-title { font: italic 18px/1.05 var(--serif,Georgia,serif); color: #3D5B70; white-space: nowrap; }
+.music-meta-track { font: 600 9px/1.3 var(--sans,Arial,sans-serif); letter-spacing: .045em; color: #758B98; white-space: nowrap; }
+.music-volume-wrap { display: flex; align-items: center; gap: 6px; padding-left: 10px; border-left: 1px solid #D6DEE2; color: #668597; }
+.music-volume-wrap input { cursor: pointer; width: 74px; accent-color: #64879D; }
+.music-error {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 9px);
+  width: min(300px, 85vw);
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #FFFBF5;
+  border: 1px solid #E2D6C3;
+  box-shadow: 0 6px 18px #233f5917;
+  font: 12px/1.5 var(--sans,Arial,sans-serif);
+  color: #75533D;
+}
+.footer .music-credit { margin-top: 11px; font: 10px/1.6 var(--sans,Arial,sans-serif); letter-spacing: .01em; color: #80939B; }
+.footer .music-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+  .wedding-music-control {right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); gap: 9px; padding: 6px 10px 6px 6px; }
+  .music-toggle {width: 38px; height: 38px;}
+  .music-meta-title {font-size: 16px;}
+  .music-meta-track {font-size: 8px;}
+  .music-volume-wrap {display: none;}
+}
+@media(prefers-reduced-motion:reduce){.music-toggle {transition:none;} .music-toggle:hover{transform:none;}}
