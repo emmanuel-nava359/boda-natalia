@@ -6,6 +6,8 @@ import EventTimeline from '@/components/event-timeline';
 import { wedding } from '@/lib/wedding';
 export const metadata: Metadata = { title: 'El evento' };
 
+const weddingRegistryUrl = 'https://www.amazon.com.mx/wedding/guest-view/YVFKSBLWXG76';
+
 export default function Event() {
   return (
     <>
@@ -36,7 +38,14 @@ export default function Event() {
         <div className="practical-cards">
           <article><div className="card-icon"><Clock3/></div><h3>Puntualidad</h3><p>La ceremonia religiosa comienza a las 4:00 p. m. Te sugerimos llegar con unos minutos de anticipación.</p></article>
           <article><div className="card-icon"><Shirt/></div><h3>Código de vestimenta</h3><p>{wedding.dressCode}</p></article>
-          <article><div className="card-icon"><Gift/></div><h3>Mesa de regalos</h3><p>Próximamente compartiremos más información. Tu presencia es nuestro mejor regalo.</p></article>
+          <article>
+            <div className="card-icon"><Gift/></div>
+            <h3>Mesa de regalos</h3>
+            <p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, hemos preparado una lista de regalos con mucho cariño.</p>
+            <a className="button button-outline" href={weddingRegistryUrl} target="_blank" rel="noopener noreferrer" aria-label="Ver mesa de regalos de Natalia y Emmanuel en Amazon México">
+              Ver mesa de regalos <ArrowRight size={16} aria-hidden="true"/>
+            </a>
+          </article>
         </div>
         <div className="event-note"><Heart size={18}/><span>Nos encantará celebrar contigo cada uno de los momentos de este día tan especial.</span></div>
       </div></section>
