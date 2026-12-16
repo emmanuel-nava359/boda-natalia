@@ -5,5 +5,5 @@ export default function SiteFooter(){return <footer className="footer">
   <p className="footer-script">Natalia & Emmanuel</p>
   <p>{wedding.dateLabel} · Chiautla, México</p>
   <Link href="/recuerdos">Un espacio para nuestros recuerdos</Link>
-  <p className="music-credit">Música: <a href="https://www.scottbuckley.com.au/library/moonlight/" target="_blank" rel="noopener noreferrer">“Moonlight” · Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Sin modificaciones.</p>
+  <p className="music-credit">Música: <a href="https://pixabay.com/music/wedding-inspiring-romantic-piano-155906/" target="_blank" rel="noopener noreferrer">“Inspiring Romantic Piano” · PaulYudin</a> · <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener noreferrer">Licencia de Contenido de Pixabay</a>.</p>
  </footer>}

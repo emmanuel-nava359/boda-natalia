@@ -1,0 +1,22 @@
+MESA DE REGALOS — NATALIA & EMMANUEL
+
+Este parche contiene UN SOLO archivo del proyecto:
+    app/el-evento/page.tsx
+
+Cambio:
+- Sustituye el texto «Próximamente» por la mesa de regalos de Amazon México.
+- Añade un botón «Ver mesa de regalos» que se abre en otra pestaña.
+- No cambia CSS, música, fotografías, RSVP, cronograma ni otras páginas.
+
+INSTALACIÓN:
+1. Haz una copia de seguridad de app/el-evento/page.tsx.
+2. Descomprime el ZIP y copia la carpeta app/ sobre la raíz de boda-natalia.
+3. Prueba con: npm run build
+4. Si compila: git add app/el-evento/page.tsx
+5. git commit -m "Agregar mesa de regalos de Amazon"
+6. git push origin main
+
+URL configurada:
+https://www.amazon.com.mx/wedding/guest-view/YVFKSBLWXG76
+
+Nota: no se pudo verificar el contenido de la lista a través de la herramienta web; comprueba en incógnito que la página de Amazon sea pública para tus invitados.

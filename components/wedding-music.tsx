@@ -2,20 +2,18 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Music2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 
 /**
- * Música libre con atribución (CC BY 4.0):
- * «Moonlight», Scott Buckley. https://www.scottbuckley.com.au/library/moonlight/
- *
- * Se usa la URL de descarga publicada por el autor. Para evitar dependencias
- * externas, descarga Moonlight.mp3 y guárdalo en public/audio/moonlight.mp3;
- * después cambia la variable NEXT_PUBLIC_WEDDING_MUSIC_URL=/audio/moonlight.mp3
- * (en .env.local y en Vercel).
+ * «Inspiring Romantic Piano», PaulYudin.
+ * Fuente: https://pixabay.com/music/wedding-inspiring-romantic-piano-155906/
+ * Licencia: Pixabay Content License.
+ * Coloca la pista descargada legítimamente en public/audio/inspiring-romantic-piano.mp3.
+ * La variable NEXT_PUBLIC_WEDDING_MUSIC_URL puede sobrescribir esta ruta.
  */
 const MUSIC_SRC =
   process.env.NEXT_PUBLIC_WEDDING_MUSIC_URL?.trim() ||
-  '/audio/moonlight.mp3';
+  '/audio/inspiring-romantic-piano.mp3';
 
 const START_VOLUME = 0.38;
 
@@ -46,7 +44,7 @@ export function WeddingMusicProvider({ children }: { children: ReactNode }) {
   const start = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    // Llamar play() directamente durante el clic (requisito de los navegadores).
+    // Inicia directamente desde el clic del invitado, como requieren los navegadores.
     audio.volume = volume;
     setWasActivated(true);
     setError(null);
@@ -80,8 +78,7 @@ export function WeddingMusicProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Al desmontarse todo el sitio se libera el audio; mientras se navega
-    // entre rutas, este componente sigue montado y conserva la reproducción.
+    // Mantiene la pista durante la navegación interna; pausa al salir del sitio.
     return () => { if (audioRef.current) audioRef.current.pause(); };
   }, []);
 
@@ -97,15 +94,15 @@ export function WeddingMusicProvider({ children }: { children: ReactNode }) {
         onPause={() => setIsPlaying(false)}
         onError={() => {
           setIsPlaying(false);
-          setError('La pista no está disponible. Consulta las instrucciones para instalar el MP3 localmente.');
+          setError('La pista no está disponible. Verifica que el MP3 esté en public/audio.');
         }}
-        aria-label="Moonlight, piano y cuerdas de Scott Buckley"
+        aria-label="Inspiring Romantic Piano, de PaulYudin"
       />
     </MusicContext.Provider>
   );
 }
 
-/** Control fijo para el interior; nunca se muestra sobre la portada. */
+/** Control de música, preservando la apariencia y funciones actuales. */
 export function WeddingMusicControl() {
   const { isPlaying, toggle, error, volume, setVolume } = useWeddingMusic();
   return (
@@ -116,13 +113,13 @@ export function WeddingMusicControl() {
         onClick={toggle}
         aria-label={isPlaying ? 'Pausar música' : 'Reproducir música'}
         aria-pressed={isPlaying}
-        title={isPlaying ? 'Pausar música' : 'Reproducir Moonlight'}
+        title={isPlaying ? 'Pausar música' : 'Reproducir Inspiring Romantic Piano'}
       >
         {isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
       </button>
       <div className="music-meta">
         <span className="music-meta-title">Nuestra melodía</span>
-        <span className="music-meta-track">Moonlight · Scott Buckley</span>
+        <span className="music-meta-track">Inspiring Romantic Piano · PaulYudin</span>
       </div>
       <label className="music-volume-wrap" title="Volumen de la música">
         {volume === 0 ? <VolumeX size={16}/> : <Volume2 size={16}/>}

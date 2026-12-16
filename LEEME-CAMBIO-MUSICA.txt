@@ -1,0 +1,23 @@
+NATALIA & EMMANUEL — CAMBIO DE MÚSICA
+
+Canción seleccionada: "Inspiring Romantic Piano" por PaulYudin.
+Página oficial: https://pixabay.com/music/wedding-inspiring-romantic-piano-155906/
+
+INSTRUCCIONES
+1. Descarga la pista de la página oficial de Pixabay.
+2. Renombra la pista descargada como: inspiring-romantic-piano.mp3
+3. Copia ese archivo dentro de: public/audio/ (la carpeta ya existe en tu proyecto).
+4. Copia los dos archivos de esta actualización sobre los archivos homónimos de tu proyecto:
+   components/wedding-music.tsx
+   components/site-footer.tsx
+5. MUY IMPORTANTE: abre .env.local y cambia la línea previa por:
+   NEXT_PUBLIC_WEDDING_MUSIC_URL=/audio/inspiring-romantic-piano.mp3
+   O elimina esa variable para usar la ruta predeterminada nueva.
+6. Si la misma variable está configurada en Vercel, actualízala allí también y realiza un redeploy.
+7. Desde la carpeta raíz del proyecto ejecuta:
+   npm run build
+   Si funciona: git add -A && git commit -m "Actualizar musica de invitacion" && git push origin main
+8. Revisa en: https://boda-natalia.vercel.app/audio/inspiring-romantic-piano.mp3
+
+ATENCIÓN: Este parche NO contiene el archivo de audio, que debes descargar directamente de Pixabay.
+No borres ni reemplaces otros archivos, fotos o variables de Google Sheets.
